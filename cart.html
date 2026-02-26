@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MyShop - Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="index.html">🛍 Lessho</a>
+</div>
+</nav>
+
+<div class="container py-5 text-center">
+<h2 class="fw-bold">Your Shopping Cart</h2>
+<h3 class="mt-4">Total Items: <span id="cartItems"></span></h3>
+<button class="btn btn-danger mt-3" onclick="clearCart()">Clear Cart</button>
+</div>
+
+<script>
+let items = localStorage.getItem("cartCount") || 0;
+document.getElementById("cartItems").innerText = items;
+
+function clearCart(){
+localStorage.removeItem("cartCount");
+location.reload();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
