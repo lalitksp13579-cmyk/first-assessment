@@ -1,133 +1,129 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>MyShop - Shop</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<style>
-body {
-  background: linear-gradient(to right, #f8ffae, #43c6ac);
-}
-.card {
-  border: none;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-  transition: 0.3s;
-}
-.card:hover {
-  transform: translateY(-10px);
-}
-.card img {
-  height: 250px;
-  object-fit: cover;
-}
-</style>
-
+  <meta charset="UTF-8">
+  <title>MyShop - Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #f8ffae, #43c6ac);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+    }
+    .card img {
+      height: 250px;
+      object-fit: cover;
+    }
+  </style>
 </head>
 <body>
-
-<nav class="navbar navbar-dark" style="background: linear-gradient(90deg,#ff512f,#dd2476);">
-<div class="container">
-<a class="navbar-brand fw-bold" href="index.html">🛍 Lessho</a>
-<a href="cart.html" class="btn btn-warning fw-bold">Cart (<span id="count">0</span>)</a>
-</div>
-</nav>
-
-<div class="container py-5">
-<h2 class="text-center fw-bold mb-5 text-dark">✨ Our Trending Products ✨</h2>
-
-<div class="row g-4">
-
-<!-- Headphones -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://imgs.search.brave.com/Cu3oKpFsZ29XGeTmAH05YGXc7t7vLa-bvk4YljxIQC8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvNTc3/NzY5L3BleGVscy1w/aG90by01Nzc3Njku/anBlZz9hdXRvPWNv/bXByZXNzJmNzPXRp/bnlzcmdiJmRwcj0x/Jnc9NTAw" class="card-img-top" alt="Headphones">
-<div class="card-body">
-<h5>Wireless Headphones</h5>
-<p class="text-danger fw-bold">$70</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-<!-- Smart Watch -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://imgs.search.brave.com/sGNRq6tsRmtXQjUSOoONGMx1B2oGmfRVUmhW-9VAT3U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/dGhld2lyZWN1dHRl/ci5jb20vd3AtY29u/dGVudC9tZWRpYS8y/MDI1LzEwL0JFU1Qt/U01BUlRXQVRDSC1B/TkRST0lELVBIT05F/Uy0wNDAxNy5qcGc" class="card-img-top" alt="Smart Watch">
-<div class="card-body">
-<h5>Smart Watch</h5>
-<p class="text-danger fw-bold">$120</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-<!-- Running Shoes -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://imgs.search.brave.com/aWNut-KbiD6pWtdUhxjo3ISNUIbKir_LfzjnatzLhyY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTEv/NDQzLzEwMC9zbWFs/bC9hLXBhaXItb2Yt/aW5zdWxhdGVkLXJ1/bm5pbmctc2hvZXMt/b24tYS1jb25jcmV0/ZS1zdXJmYWNlLXNw/b3J0cy1zaG9lcy1m/cmVlLXBob3RvLmpw/Zw" class="card-img-top" alt="Running Shoes">
-<div class="card-body">
-<h5>Running Shoes</h5>
-<p class="text-danger fw-bold">$90</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-<!-- Backpack -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://imgs.search.brave.com/TMu8d9ooeC8RSIBCgKPjWGDDIcdofeSQ7ZIWhhgw8fw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjYv/MzY4LzY0NC9zbWFs/bC9iYWNrcGFjay1v/bi1zdWJ3YXktc2Vh/dC1pbi1xdWlldC10/cmFpbi1hLXNvbGl0/YXJ5LWJhY2twYWNr/LXJlc3RzLW9uLWEt/c3Vid2F5LXNlYXQt/c3Vycm91bmRlZC1i/eS1lbXB0eS1yb3dz/LWluLWEtZGltbHkt/bGl0LXRyYWluLWR1/cmluZy10aGUtZXZl/bmluZy1waG90by5q/cGc" class="card-img-top" alt="Backpack">
-<div class="card-body">
-<h5>Stylish Backpack</h5>
-<p class="text-danger fw-bold">$60</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-<!-- T-Shirt -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://cdn.pixabay.com/photo/2023/05/06/01/33/t-shirt-7973394_640.jpg" class="card-img-top" alt="T-Shirt">
-<div class="card-body">
-<h5>Casual T-Shirt</h5>
-<p class="text-danger fw-bold">$25</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-<!-- Jeans -->
-<div class="col-md-4">
-<div class="card text-center">
-<img src="https://imgs.search.brave.com/HkuoZJc5Vu3XjcCD_p8Aj3z0bG3--h44SBWbiOnNHTI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5sYW5kbWFya3No/b3BzLmluL2Nkbi1j/Z2kvaW1hZ2UvaD03/Mzksdz00OTkscT04/NSxmaXQ9Y292ZXIv/bWF4LW5ldy8xMDAw/MDE0NDQ0NzIwLUJs/dWUtREFSS0JMVUUt/MTAwMDAxNDQ0NDcy/MF8wMS0yMTAwLmpw/Zw" class="card-img-top" alt="Jeans">
-<div class="card-body">
-<h5>Blue Denim Jeans</h5>
-<p class="text-danger fw-bold">$55</p>
-<button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-
-<script>
-let count = localStorage.getItem("cartCount") || 0;
-document.getElementById("count").innerText = count;
-
-function addToCart(){
-count++;
-localStorage.setItem("cartCount", count);
-document.getElementById("count").innerText = count;
-alert("Item Added to Cart!");
-}
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <nav class="navbar navbar-dark" style="background: linear-gradient(90deg,#ff512f,#dd2476);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">🛍 Lessho</a>
+      <a href="cart.html" class="btn btn-warning fw-bold">Cart (<span id="count">0</span>)</a>
+    </div>
+  </nav>
+  <div class="container py-5">
+    <h2 class="text-center fw-bold mb-5 text-dark">✨ Our Trending Products ✨</h2>
+    <div class="row g-4">
+      <!-- Headphones -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img
+            src="https://imgs.search.brave.com/Cu3oKpFsZ29XGeTmAH05YGXc7t7vLa-bvk4YljxIQC8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucGV4ZWxzLmNv/bS9waG90b3MvNTc3/NzY5L3BleGVscy1w/aG90by01Nzc3Njku/anBlZz9hdXRvPWNv/bXByZXNzJmNzPXRp/bnlzcmdiJmRwcj0x/Jnc9NTAw"
+            class="card-img-top" alt="Headphones">
+          <div class="card-body">
+            <h5>Wireless Headphones</h5>
+            <p class="text-danger fw-bold">$70</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Smart Watch -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img
+            src="https://imgs.search.brave.com/sGNRq6tsRmtXQjUSOoONGMx1B2oGmfRVUmhW-9VAT3U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/dGhld2lyZWN1dHRl/ci5jb20vd3AtY29u/dGVudC9tZWRpYS8y/MDI1LzEwL0JFU1Qt/U01BUlRXQVRDSC1B/TkRST0lELVBIT05F/Uy0wNDAxNy5qcGc"
+            class="card-img-top" alt="Smart Watch">
+          <div class="card-body">
+            <h5>Smart Watch</h5>
+            <p class="text-danger fw-bold">$120</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Running Shoes -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img
+            src="https://imgs.search.brave.com/aWNut-KbiD6pWtdUhxjo3ISNUIbKir_LfzjnatzLhyY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTEv/NDQzLzEwMC9zbWFs/bC9hLXBhaXItb2Yt/aW5zdWxhdGVkLXJ1/bm5pbmctc2hvZXMt/b24tYS1jb25jcmV0/ZS1zdXJmYWNlLXNw/b3J0cy1zaG9lcy1m/cmVlLXBob3RvLmpw/Zw"
+            class="card-img-top" alt="Running Shoes">
+          <div class="card-body">
+            <h5>Running Shoes</h5>
+            <p class="text-danger fw-bold">$90</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Backpack -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img
+            src="https://imgs.search.brave.com/TMu8d9ooeC8RSIBCgKPjWGDDIcdofeSQ7ZIWhhgw8fw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNjYv/MzY4LzY0NC9zbWFs/bC9iYWNrcGFjay1v/bi1zdWJ3YXktc2Vh/dC1pbi1xdWlldC10/cmFpbi1hLXNvbGl0/YXJ5LWJhY2twYWNr/LXJlc3RzLW9uLWEt/c3Vid2F5LXNlYXQt/c3Vycm91bmRlZC1i/eS1lbXB0eS1yb3dz/LWluLWEtZGltbHkt/bGl0LXRyYWluLWR1/cmluZy10aGUtZXZl/bmluZy1waG90by5q/cGc"
+            class="card-img-top" alt="Backpack">
+          <div class="card-body">
+            <h5>Stylish Backpack</h5>
+            <p class="text-danger fw-bold">$60</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- T-Shirt -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img src="https://cdn.pixabay.com/photo/2023/05/06/01/33/t-shirt-7973394_640.jpg" class="card-img-top"
+            alt="T-Shirt">
+          <div class="card-body">
+            <h5>Casual T-Shirt</h5>
+            <p class="text-danger fw-bold">$25</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Jeans -->
+      <div class="col-md-4">
+        <div class="card text-center">
+          <img
+            src="https://imgs.search.brave.com/HkuoZJc5Vu3XjcCD_p8Aj3z0bG3--h44SBWbiOnNHTI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5sYW5kbWFya3No/b3BzLmluL2Nkbi1j/Z2kvaW1hZ2UvaD03/Mzksdz00OTkscT04/NSxmaXQ9Y292ZXIv/bWF4LW5ldy8xMDAw/MDE0NDQ0NzIwLUJs/dWUtREFSS0JMVUUt/MTAwMDAxNDQ0NDcy/MF8wMS0yMTAwLmpw/Zw"
+            class="card-img-top" alt="Jeans">
+          <div class="card-body">
+            <h5>Blue Denim Jeans</h5>
+            <p class="text-danger fw-bold">$55</p>
+            <button class="btn btn-success" onclick="addToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let count = localStorage.getItem("cartCount") || 0;
+    document.getElementById("count").innerText = count;
+    function addToCart() {
+      count++;
+      localStorage.setItem("cartCount", count);
+      document.getElementById("count").innerText = count;
+      alert("Item Added to Cart!");
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
